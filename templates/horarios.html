@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios Deportivos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f3;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #176b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: #124d34;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #176b45;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th {
+            background-color: #176b45;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 13px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #edf5ef;
+        }
+
+        .nota {
+            background-color: #e2f2e8;
+            padding: 15px;
+            margin-top: 25px;
+            border-left: 5px solid #176b45;
+        }
+
+        footer {
+            background-color: #124d34;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .contenedor {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ACTÍVATE + CHIMAL</h1>
+        <p>¡Nuestra comunidad en movimiento!</p>
+    </header>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/horarios">Horarios</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <h2>Horarios de Actividades Deportivas</h2>
+
+        <p style="text-align:center;">
+            Consulta los días y horarios de las actividades
+            deportivas disponibles.
+        </p>
+
+        <table>
+            <tr>
+                <th>Actividad</th>
+                <th>Días</th>
+                <th>Horario</th>
+                <th>Lugar</th>
+            </tr>
+
+            <tr>
+                <td>Fútbol</td>
+                <td>Lunes y miércoles</td>
+                <td>16:00 - 18:00</td>
+                <td>Cancha deportiva</td>
+            </tr>
+
+            <tr>
+                <td>Básquetbol</td>
+                <td>Martes y jueves</td>
+                <td>16:00 - 18:00</td>
+                <td>Cancha deportiva</td>
+            </tr>
+
+            <tr>
+                <td>Voleibol</td>
+                <td>Lunes y viernes</td>
+                <td>17:00 - 19:00</td>
+                <td>Cancha deportiva</td>
+            </tr>
+
+            <tr>
+                <td>Activación física</td>
+                <td>Martes y viernes</td>
+                <td>08:00 - 09:00</td>
+                <td>Área deportiva</td>
+            </tr>
+
+        </table>
+
+        <div class="nota">
+            <strong>¡Participa!</strong>
+            <p>
+                Realizar actividad física ayuda a mejorar la salud,
+                fortalecer la convivencia y aprovechar el tiempo libre
+                de manera positiva.
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>ACTÍVATE + CHIMAL | Nuestra comunidad en movimiento</p>
+    </footer>
+
+</body>
+</html>

@@ -3,121 +3,203 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Inscripción a Deportes Dolores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Deportes</title>
 
     <style>
         body {
-            background-color: lightgreen;
             font-family: Arial, sans-serif;
+            background-color: #f2f5f7;
+            margin: 0;
+            padding: 20px;
         }
 
-        /* Estilo para el botón Eliminar */
-        .btn-eliminar {
-            background-color: red;
+        h1, h2 {
+            text-align: center;
+            color: #174a35;
+        }
+
+        /* Botón para consultar horarios */
+        .boton-horarios {
+            display: block;
+            width: 220px;
+            margin: 20px auto;
+            padding: 12px;
+            background-color: #174a35;
             color: white;
-            padding: 5px 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .boton-horarios:hover {
+            background-color: #20734b;
+        }
+
+        .formulario {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background-color: #20734b;
+            color: white;
             border: none;
             cursor: pointer;
             border-radius: 5px;
         }
 
-        /* Efecto al pasar el mouse */
-        .btn-eliminar:hover {
-            background-color: darkred;
+        button:hover {
+            background-color: #155437;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #cccccc;
+        }
+
+        .tarjeta img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .contenido {
+            padding: 15px;
+        }
+
+        .categoria {
+            color: #20734b;
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Inscripción de Usuarios a Deportes</h1>
+    <h1>Catálogo de Actividades Deportivas</h1>
 
-    <h2>Registrar Usuario</h2>
+    <p style="text-align: center;">
+        Conoce los deportes, sus características y sus beneficios.
+    </p>
 
-    <img
-        src="{{ url_for('static', filename='imagenes/deportes.png') }}"
-        alt="Deportes CECyTEM Chimalhuacán"
-        style="width: 5cm; height: auto;"
-    >
+    <!-- Botón para ir a horarios -->
+    <a href="{{ url_for('horarios') }}" class="boton-horarios">
+        VER HORARIOS DEPORTIVOS
+    </a>
 
-    <form action="/agregar" method="POST">
+    <section class="formulario">
 
-        <label>Nombre completo:</label>
-        <input type="text" name="nombre" required>
-        <br><br>
+        <h2>Agregar actividad deportiva</h2>
 
-        <label>Edad:</label>
-        <input type="number" name="edad" min="1" required>
-        <br><br>
+        <form action="/agregar" method="POST"
+              enctype="multipart/form-data">
 
-        <label>Deporte:</label>
-        <select name="deporte" required>
-            <option value="">Selecciona un deporte</option>
-            <option value="Fútbol">Fútbol</option>
-            <option value="Básquetbol">Básquetbol</option>
-            <option value="Voleibol">Voleibol</option>
-            <option value="Atletismo">Atletismo</option>
-            <option value="Natación">Natación</option>
-        </select>
-        <br><br>
+            <label for="nombre">Nombre de la actividad deportiva:</label>
+            <input type="text" id="nombre" name="nombre"
+                   placeholder="Ej. Fútbol" required>
 
-        <label>Categoría:</label>
-        <select name="categoria" required>
-            <option value="">Selecciona una categoría</option>
-            <option value="Infantil">Infantil</option>
-            <option value="Juvenil">Juvenil</option>
-            <option value="Libre">Libre</option>
-        </select>
-        <br><br>
+            <label for="categoria">Categoría:</label>
 
-        <button type="submit">Inscribirse</button>
+            <select id="categoria" name="categoria" required>
+                <option value="">Selecciona una categoría</option>
+                <option value="Deporte de equipo">Deporte de equipo</option>
+                <option value="Deporte individual">Deporte individual</option>
+                <option value="Deporte acuático">Deporte acuático</option>
+                <option value="Deporte de combate">Deporte de combate</option>
+                <option value="Actividad recreativa">Actividad recreativa</option>
+            </select>
 
-    </form>
+            <label for="descripcion">Descripción:</label>
 
-    <hr>
+            <textarea id="descripcion" name="descripcion"
+                      placeholder="Describe en qué consiste el deporte"
+                      rows="4" required></textarea>
 
-    <h2>Usuarios inscritos</h2>
+            <label for="beneficios">Beneficios:</label>
 
-    <table border="5">
+            <textarea id="beneficios" name="beneficios"
+                      placeholder="Escribe sus beneficios físicos y sociales"
+                      rows="4" required></textarea>
 
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Edad</th>
-            <th>Deporte</th>
-            <th>Categoría</th>
-            <th>Acciones</th>
-        </tr>
+            <label for="imagen">Imagen representativa:</label>
 
-        {% for persona in inscripciones %}
+            <input type="file" id="imagen" name="imagen"
+                   accept=".png,.jpg,.jpeg,.webp" required>
 
-        <tr>
-            <td>{{ persona[0] }}</td>
-            <td>{{ persona[1] }}</td>
-            <td>{{ persona[2] }}</td>
-            <td>{{ persona[3] }}</td>
-            <td>{{ persona[4] }}</td>
+            <button type="submit">Agregar al catálogo</button>
 
-            <td>
-                <form
-                    action="{{ url_for('eliminar', id=persona[0]) }}"
-                    method="POST"
-                    onsubmit="return confirm('¿Estás segura de eliminar esta inscripción?');"
-                >
-                    <button type="submit" class="btn-eliminar">
-                        Eliminar
+        </form>
+
+    </section>
+
+    <h2>Deportes disponibles</h2>
+
+    <section class="catalogo">
+
+        {% for deporte in deportes %}
+
+        <article class="tarjeta">
+
+            <img src="{{ url_for('static',
+                        filename='imagenes/' + deporte[5]) }}"
+                 alt="Imagen de {{ deporte[1] }}">
+
+            <div class="contenido">
+
+                <h3>{{ deporte[1] }}</h3>
+
+                <p class="categoria">
+                    Categoría: {{ deporte[2] }}
+                </p>
+
+                <p><strong>Descripción:</strong></p>
+                <p>{{ deporte[3] }}</p>
+
+                <p><strong>Beneficios:</strong></p>
+                <p>{{ deporte[4] }}</p>
+
+                <form action="{{ url_for('eliminar', id=deporte[0]) }}"
+                      method="POST"
+                      onsubmit="return confirm('¿Deseas eliminar este deporte?');">
+
+                    <button type="submit">
+                        Eliminar deporte
                     </button>
+
                 </form>
-            </td>
-        </tr>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <p>Aún no hay deportes registrados en el catálogo.</p>
 
         {% endfor %}
 
-    </table>
-
-    <h2>Consultar horarios</h2>
-
-    <a href="{{ url_for('horarios') }}">Ir a Horarios</a>
+    </section>
 
 </body>
 </html>
